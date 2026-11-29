@@ -10,8 +10,13 @@ export const uploaderGet = (req, res) => {
   );
 };
 
-export const uploader = async (re, res) => {
+export const uploader = async (req, res) => {
   if (!req.file) {
     throw new BadRequestError("No file uploaded!");
   }
+
+  res.status(201).json({
+    success: true,
+    file: req.file.filename,
+  });
 };
